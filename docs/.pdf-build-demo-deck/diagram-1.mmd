@@ -1,0 +1,31 @@
+flowchart TB
+  subgraph Operators
+    UI[Operator web application]
+  end
+
+  subgraph Control_plane
+    API[Business API and security layer]
+    WK[Media workflow worker]
+  end
+
+  subgraph Data_platform
+    DB[(Relational database)]
+    OBJ[(Object storage)]
+    CACHE[(Cache)]
+    ANALYTICS[(Analytics store)]
+    WORKFLOW[(Workflow engine)]
+    EVENTS[(Event streaming)]
+    SEARCH[(Search index)]
+  end
+
+  UI --> API
+  API --> WK
+  API --> DB
+  API --> OBJ
+  API --> CACHE
+  API --> ANALYTICS
+  API --> WORKFLOW
+  API --> EVENTS
+  API --> SEARCH
+  WK --> DB
+  WK --> OBJ

@@ -1,0 +1,36 @@
+flowchart TB
+  subgraph Client
+    UI[React CMS UI<br/>Vite · port 5173]
+  end
+
+  subgraph App["Application (Node.js)"]
+    API[NestJS API<br/>port 4000]
+    WK[Pipeline worker<br/>optional]
+    WS[WebSocket gateway<br/>Socket.IO]
+  end
+
+  UI -->|REST /api/*<br/>JWT + x-tenant-key| API
+  UI -->|WebSocket| WS
+  WS --> API
+  API --> WK
+
+  subgraph Data["Data & platform services"]
+    PG[(PostgreSQL<br/>control-plane DB)]
+    S3[(Object storage<br/>S3-compatible)]
+    CH[(ClickHouse<br/>analytics)]
+    RD[(Redis<br/>cache / pub-sub)]
+    TMP[(Temporal<br/>workflows)]
+    KFK[(Kafka / Redpanda<br/>events)]
+    OS[(OpenSearch<br/>search)]
+  end
+
+  API --> PG
+  API --> S3
+  API --> CH
+  API --> RD
+  API --> TMP
+  API --> KFK
+  API --> OS
+  WK --> PG
+  WK --> S3
+  WK --> TMP

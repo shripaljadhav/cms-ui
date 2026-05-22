@@ -1,0 +1,107 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      - run: npx prisma generate
+      - run: npm test
+      - run: npm run build
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci
+      - run: npm run build
+
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            backend/package-lock.json
+
+      - name: Start Postgres
+        run: docker compose up -d postgres
+
+      - name: Install backend & prepare DB
+        working-directory: backend
+        env:
+          DATABASE_URL: postgresql://ott:ott@127.0.0.1:5433/ottcms?schema=public
+          JWT_SECRET: ci-e2e-secret-min-32-chars-long
+        run: |
+          npm ci
+          npx prisma generate
+          npm run db:push
+          npm run db:seed
+
+      - name: Install UI & Playwright
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Start API
+        working-directory: backend
+        env:
+          DATABASE_URL: postgresql://ott:ott@127.0.0.1:5433/ottcms?schema=public
+          JWT_SECRET: ci-e2e-secret-min-32-chars-long
+        run: |
+          npm run build
+          node dist/main.js &
+          for i in $(seq 1 60); do
+            curl -fsS http://127.0.0.1:4000/health && break
+            sleep 2
+          done
+
+      - name: Start UI (Vite)
+        run: |
+          npm run dev &
+          for i in $(seq 1 60); do
+            curl -fsS http://127.0.0.1:5173/ && break
+            sleep 2
+          done
+
+      - name: Run E2E (demo flow)
+        env:
+          E2E_BASE_URL: http://127.0.0.1:5173
+          E2E_EMAIL: admin@demo.local
+          E2E_PASSWORD: admin123
+          CI: '1'
+        run: npm run test:e2e
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            qa/reports/
+            test-results/
+          retention-days: 7

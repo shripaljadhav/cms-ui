@@ -1,0 +1,19 @@
+flowchart TB
+  TENANT[Tenant / Organization]
+  TENANT --> CONTENT[Content catalog]
+  TENANT --> USERS[IAM Users]
+  CONTENT --> PIPELINE[Pipeline]
+  CONTENT --> RIGHTS[Rights]
+  CONTENT --> COLL[Collections]
+  CONTENT --> MOD[Moderation]
+  RIGHTS --> PLAYBACK[Playback decision]
+  GEO[Geo] --> PLAYBACK
+  DRM[DRM] --> PLAYBACK
+  CDN[CDN] --> PLAYBACK
+  PACK[Product packs] --> ENT[Pack entitlements]
+  ENT --> PLAYBACK
+  ADS[Ad scenarios] --> CONTENT
+  ADCAT[Ad catalogue] --> ADS
+  LIVE[Live channels] --> COLL
+  PIPELINE --> CONTENT
+  INSIGHTS[Revenue insights] --> TENANT

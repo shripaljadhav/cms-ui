@@ -1,0 +1,2255 @@
+{
+  "version": "3",
+  "generatedAt": "2026-05-21",
+  "coverage": {
+    "smoke": "Per-screen load and shallow CTA checks (TC-* except JRN)",
+    "journey": "End-to-end operator paths — one spec per demo-flow step (TC-JRN-001 … 015)"
+  },
+  "source": {
+    "type": "playwright",
+    "requirements": [
+      "docs/DEMO_FLOW.md",
+      "docs/DEMO_FLOW_AUDIT.md",
+      "src/config/demoFlow.js"
+    ]
+  },
+  "testCases": [
+    {
+      "id": "TC-ADS-001",
+      "module": "Monetization",
+      "feature": "Ad configuration page loads",
+      "priority": "P0",
+      "route": "/ads",
+      "automationSpec": "e2e/tests/monetization.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Ad configuration page loads",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Ad configuration page loads",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-ADS-002",
+      "module": "Monetization",
+      "feature": "New ad scenario form opens and validates",
+      "priority": "P1",
+      "route": "/ads",
+      "automationSpec": "e2e/tests/monetization.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: New ad scenario form opens and validates",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — New ad scenario form opens and validates",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-ADS-003",
+      "module": "Monetization",
+      "feature": "Targeting keys and genre sections",
+      "priority": "P1",
+      "route": "/ads",
+      "automationSpec": "e2e/tests/monetization.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Targeting keys and genre sections",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Targeting keys and genre sections",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-ADS-API-001",
+      "module": "Monetization",
+      "feature": "GET ad scenarios + targeting + genre blacklist",
+      "priority": "P0",
+      "route": "/ads",
+      "automationSpec": "e2e/tests/api/demo-flow-apis.spec.js",
+      "automationStatus": "automated",
+      "testType": "api",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Call backend: GET ad scenarios + targeting + genre blacklist",
+          "expected": "HTTP 2xx; valid JSON body"
+        }
+      ],
+      "expectedResult": "API contract satisfied — GET ad scenarios + targeting + genre blacklist",
+      "apiEndpoints": [
+        "GET ad scenarios + targeting + genre blacklist"
+      ]
+    },
+    {
+      "id": "TC-ADS-API-002",
+      "module": "Monetization",
+      "feature": "POST ad scenario + DELETE",
+      "priority": "P0",
+      "route": "/ads",
+      "automationSpec": "e2e/tests/api/demo-flow-apis.spec.js",
+      "automationStatus": "automated",
+      "testType": "api",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Call backend: POST ad scenario + DELETE",
+          "expected": "HTTP 2xx; valid JSON body"
+        }
+      ],
+      "expectedResult": "API contract satisfied — POST ad scenario + DELETE",
+      "apiEndpoints": [
+        "POST ad scenario + DELETE"
+      ]
+    },
+    {
+      "id": "TC-AUTH-001",
+      "module": "Authentication",
+      "feature": "Sign in with valid credentials",
+      "priority": "P0",
+      "route": "/login",
+      "automationSpec": "e2e/tests/auth.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Sign in with valid credentials",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Sign in with valid credentials",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-AUTH-002",
+      "module": "Authentication",
+      "feature": "Invalid password shows error",
+      "priority": "P1",
+      "route": "/login",
+      "automationSpec": "e2e/tests/auth.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Invalid password shows error",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Invalid password shows error",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-AUTH-API-001",
+      "module": "Authentication",
+      "feature": "GET /health returns ok",
+      "priority": "P0",
+      "route": "/login",
+      "automationSpec": "e2e/tests/api/demo-flow-apis.spec.js",
+      "automationStatus": "automated",
+      "testType": "api",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Call backend: GET /health returns ok",
+          "expected": "HTTP 2xx; valid JSON body"
+        }
+      ],
+      "expectedResult": "API contract satisfied — GET /health returns ok",
+      "apiEndpoints": [
+        "GET /health returns ok"
+      ]
+    },
+    {
+      "id": "TC-AUTH-API-002",
+      "module": "Authentication",
+      "feature": "GET /api/auth/me with session",
+      "priority": "P0",
+      "route": "/login",
+      "automationSpec": "e2e/tests/api/demo-flow-apis.spec.js",
+      "automationStatus": "automated",
+      "testType": "api",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Call backend: GET /api/auth/me with session",
+          "expected": "HTTP 2xx; valid JSON body"
+        }
+      ],
+      "expectedResult": "API contract satisfied — GET /api/auth/me with session",
+      "apiEndpoints": [
+        "GET /api/auth/me with session"
+      ]
+    },
+    {
+      "id": "TC-COLL-001",
+      "module": "Content",
+      "feature": "Collections page loads rails",
+      "priority": "P0",
+      "route": "/collections",
+      "automationSpec": "e2e/tests/collections.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Collections page loads rails",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Collections page loads rails",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-COLL-002",
+      "module": "Content",
+      "feature": "Create new rail opens editor",
+      "priority": "P1",
+      "route": "/collections",
+      "automationSpec": "e2e/tests/collections.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Create new rail opens editor",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Create new rail opens editor",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-COLL-003",
+      "module": "Content",
+      "feature": "Create rail saves via collections API",
+      "priority": "P1",
+      "route": "/collections",
+      "automationSpec": "e2e/tests/collections.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Create rail saves via collections API",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Create rail saves via collections API",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-COLL-004",
+      "module": "Content",
+      "feature": "Select rail shows metadata editor",
+      "priority": "P1",
+      "route": "/collections",
+      "automationSpec": "e2e/tests/collections.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Select rail shows metadata editor",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Select rail shows metadata editor",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-COLL-005",
+      "module": "Content",
+      "feature": "Delete rail control visible when rail selected",
+      "priority": "P1",
+      "route": "/collections",
+      "automationSpec": "e2e/tests/collections.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Delete rail control visible when rail selected",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Delete rail control visible when rail selected",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-COLL-API-001",
+      "module": "Content",
+      "feature": "GET /api/collections",
+      "priority": "P0",
+      "route": "/collections",
+      "automationSpec": "e2e/tests/api/demo-flow-apis.spec.js",
+      "automationStatus": "automated",
+      "testType": "api",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Call backend: GET /api/collections",
+          "expected": "HTTP 2xx; valid JSON body"
+        }
+      ],
+      "expectedResult": "API contract satisfied — GET /api/collections",
+      "apiEndpoints": [
+        "GET /api/collections"
+      ]
+    },
+    {
+      "id": "TC-COLL-API-002",
+      "module": "Content",
+      "feature": "POST rail + DELETE",
+      "priority": "P0",
+      "route": "/collections",
+      "automationSpec": "e2e/tests/api/demo-flow-apis.spec.js",
+      "automationStatus": "automated",
+      "testType": "api",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Call backend: POST rail + DELETE",
+          "expected": "HTTP 2xx; valid JSON body"
+        }
+      ],
+      "expectedResult": "API contract satisfied — POST rail + DELETE",
+      "apiEndpoints": [
+        "POST rail + DELETE"
+      ]
+    },
+    {
+      "id": "TC-CONTENT-001",
+      "module": "Content",
+      "feature": "Content library loads and lists seed titles",
+      "priority": "P0",
+      "route": "/content",
+      "automationSpec": "e2e/tests/content.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Content library loads and lists seed titles",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Content library loads and lists seed titles",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-CONTENT-002",
+      "module": "Content",
+      "feature": "Library search filters results",
+      "priority": "P1",
+      "route": "/content",
+      "automationSpec": "e2e/tests/content.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Library search filters results",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Library search filters results",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-CONTENT-003",
+      "module": "Content",
+      "feature": "Navigate to create content",
+      "priority": "P1",
+      "route": "/content",
+      "automationSpec": "e2e/tests/content.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Navigate to create content",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Navigate to create content",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-CONTENT-004",
+      "module": "Content",
+      "feature": "Create title wizard — basics step and continue",
+      "priority": "P1",
+      "route": "/content",
+      "automationSpec": "e2e/tests/content.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Create title wizard — basics step and continue",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Create title wizard — basics step and continue",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-CONTENT-005",
+      "module": "Content",
+      "feature": "View and Edit buttons open title detail",
+      "priority": "P1",
+      "route": "/content",
+      "automationSpec": "e2e/tests/content.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: View and Edit buttons open title detail",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — View and Edit buttons open title detail",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-CONTENT-006",
+      "module": "Content",
+      "feature": "Title detail playback preview section reachable",
+      "priority": "P1",
+      "route": "/content",
+      "automationSpec": "e2e/tests/content.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Title detail playback preview section reachable",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Title detail playback preview section reachable",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-CONTENT-007",
+      "module": "Content",
+      "feature": "Export CSV control present",
+      "priority": "P1",
+      "route": "/content",
+      "automationSpec": "e2e/tests/content.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Export CSV control present",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Export CSV control present",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-CONTENT-API-001",
+      "module": "Content",
+      "feature": "GET /api/content/:id seed title",
+      "priority": "P0",
+      "route": "/content",
+      "automationSpec": "e2e/tests/api/demo-flow-apis.spec.js",
+      "automationStatus": "automated",
+      "testType": "api",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Call backend: GET /api/content/:id seed title",
+          "expected": "HTTP 2xx; valid JSON body"
+        }
+      ],
+      "expectedResult": "API contract satisfied — GET /api/content/:id seed title",
+      "apiEndpoints": [
+        "GET /api/content/:id seed title"
+      ]
+    },
+    {
+      "id": "TC-CONTENT-API-002",
+      "module": "Content",
+      "feature": "POST /api/content create + PATCH metadata",
+      "priority": "P0",
+      "route": "/content",
+      "automationSpec": "e2e/tests/api/demo-flow-apis.spec.js",
+      "automationStatus": "automated",
+      "testType": "api",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Call backend: POST /api/content create + PATCH metadata",
+          "expected": "HTTP 2xx; valid JSON body"
+        }
+      ],
+      "expectedResult": "API contract satisfied — POST /api/content create + PATCH metadata",
+      "apiEndpoints": [
+        "POST /api/content create + PATCH metadata"
+      ]
+    },
+    {
+      "id": "TC-CONTENT-API-003",
+      "module": "Content",
+      "feature": "GET playback-decision for seed title",
+      "priority": "P0",
+      "route": "/content",
+      "automationSpec": "e2e/tests/api/demo-flow-apis.spec.js",
+      "automationStatus": "automated",
+      "testType": "api",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Call backend: GET playback-decision for seed title",
+          "expected": "HTTP 2xx; valid JSON body"
+        }
+      ],
+      "expectedResult": "API contract satisfied — GET playback-decision for seed title",
+      "apiEndpoints": [
+        "GET playback-decision for seed title"
+      ]
+    },
+    {
+      "id": "TC-CONTENT-DET-001",
+      "module": "Content",
+      "feature": "Save metadata PATCH succeeds",
+      "priority": "P0",
+      "route": "/content/:id",
+      "automationSpec": "e2e/tests/content-detail.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Save metadata PATCH succeeds",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Save metadata PATCH succeeds",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-CONTENT-DET-002",
+      "module": "Content",
+      "feature": "Processing tab lists pipeline jobs",
+      "priority": "P1",
+      "route": "/content/:id",
+      "automationSpec": "e2e/tests/content-detail.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Processing tab lists pipeline jobs",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Processing tab lists pipeline jobs",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-CONTENT-DET-003",
+      "module": "Content",
+      "feature": "Episodes page loads for series",
+      "priority": "P1",
+      "route": "/content/:id",
+      "automationSpec": "e2e/tests/content-detail.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Episodes page loads for series",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Episodes page loads for series",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-DASH-001",
+      "module": "Dashboard",
+      "feature": "Dashboard loads KPIs and pipeline section",
+      "priority": "P0",
+      "route": "/dashboard",
+      "automationSpec": "e2e/tests/dashboard.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Dashboard loads KPIs and pipeline section",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Dashboard loads KPIs and pipeline section",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-DASH-002",
+      "module": "Dashboard",
+      "feature": "Pipeline full queue link navigates",
+      "priority": "P1",
+      "route": "/dashboard",
+      "automationSpec": "e2e/tests/dashboard.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Pipeline full queue link navigates",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Pipeline full queue link navigates",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-DASH-003",
+      "module": "Dashboard",
+      "feature": "Recent catalog row opens title detail",
+      "priority": "P1",
+      "route": "/dashboard",
+      "automationSpec": "e2e/tests/dashboard.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Recent catalog row opens title detail",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Recent catalog row opens title detail",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-DASH-004",
+      "module": "Dashboard",
+      "feature": "Revenue section loads insights API",
+      "priority": "P1",
+      "route": "/dashboard",
+      "automationSpec": "e2e/tests/dashboard.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Revenue section loads insights API",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Revenue section loads insights API",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-DASH-API-001",
+      "module": "Dashboard",
+      "feature": "GET /api/content list",
+      "priority": "P0",
+      "route": "/dashboard",
+      "automationSpec": "e2e/tests/api/demo-flow-apis.spec.js",
+      "automationStatus": "automated",
+      "testType": "api",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Call backend: GET /api/content list",
+          "expected": "HTTP 2xx; valid JSON body"
+        }
+      ],
+      "expectedResult": "API contract satisfied — GET /api/content list",
+      "apiEndpoints": [
+        "GET /api/content list"
+      ]
+    },
+    {
+      "id": "TC-DASH-API-002",
+      "module": "Dashboard",
+      "feature": "GET /api/pipeline/jobs",
+      "priority": "P0",
+      "route": "/dashboard",
+      "automationSpec": "e2e/tests/api/demo-flow-apis.spec.js",
+      "automationStatus": "automated",
+      "testType": "api",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Call backend: GET /api/pipeline/jobs",
+          "expected": "HTTP 2xx; valid JSON body"
+        }
+      ],
+      "expectedResult": "API contract satisfied — GET /api/pipeline/jobs",
+      "apiEndpoints": [
+        "GET /api/pipeline/jobs"
+      ]
+    },
+    {
+      "id": "TC-DASH-API-003",
+      "module": "Dashboard",
+      "feature": "GET /api/insights/revenue-breakdown",
+      "priority": "P0",
+      "route": "/dashboard",
+      "automationSpec": "e2e/tests/api/demo-flow-apis.spec.js",
+      "automationStatus": "automated",
+      "testType": "api",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Call backend: GET /api/insights/revenue-breakdown",
+          "expected": "HTTP 2xx; valid JSON body"
+        }
+      ],
+      "expectedResult": "API contract satisfied — GET /api/insights/revenue-breakdown",
+      "apiEndpoints": [
+        "GET /api/insights/revenue-breakdown"
+      ]
+    },
+    {
+      "id": "TC-DEMO-001",
+      "module": "Demo mode",
+      "feature": "Demo flow only toggle filters sidebar",
+      "priority": "P0",
+      "route": "/dashboard",
+      "automationSpec": "e2e/tests/demo-flow.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Demo flow only toggle filters sidebar",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Demo flow only toggle filters sidebar",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-DEMO-002",
+      "module": "Demo mode",
+      "feature": "Demo mode hides non-demo nav targets",
+      "priority": "P1",
+      "route": "/dashboard",
+      "automationSpec": "e2e/tests/demo-flow.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Demo mode hides non-demo nav targets",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Demo mode hides non-demo nav targets",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-DEMO-003",
+      "module": "Demo mode",
+      "feature": "Demo sidebar links reach key modules (SPA nav)",
+      "priority": "P1",
+      "route": "/dashboard",
+      "automationSpec": "e2e/tests/demo-flow.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Demo sidebar links reach key modules (SPA nav)",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Demo sidebar links reach key modules (SPA nav)",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-DRM-001",
+      "module": "Distribution",
+      "feature": "DRM page loads",
+      "priority": "P0",
+      "route": "/distribution/drm",
+      "automationSpec": "e2e/tests/distribution.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: DRM page loads",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — DRM page loads",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-DRM-002",
+      "module": "Distribution",
+      "feature": "Add DRM profile form submits",
+      "priority": "P1",
+      "route": "/distribution/drm",
+      "automationSpec": "e2e/tests/distribution.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Add DRM profile form submits",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Add DRM profile form submits",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-DRM-API-001",
+      "module": "Distribution",
+      "feature": "GET + POST + DELETE DRM profile",
+      "priority": "P0",
+      "route": "/distribution/drm",
+      "automationSpec": "e2e/tests/api/demo-flow-apis.spec.js",
+      "automationStatus": "automated",
+      "testType": "api",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Call backend: GET + POST + DELETE DRM profile",
+          "expected": "HTTP 2xx; valid JSON body"
+        }
+      ],
+      "expectedResult": "API contract satisfied — GET + POST + DELETE DRM profile",
+      "apiEndpoints": [
+        "GET + POST + DELETE DRM profile"
+      ]
+    },
+    {
+      "id": "TC-GEO-001",
+      "module": "Distribution",
+      "feature": "Geo policy page loads",
+      "priority": "P0",
+      "route": "/distribution/geo",
+      "automationSpec": "e2e/tests/distribution.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Geo policy page loads",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Geo policy page loads",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-GEO-002",
+      "module": "Distribution",
+      "feature": "Create geo rule via form",
+      "priority": "P1",
+      "route": "/distribution/geo",
+      "automationSpec": "e2e/tests/distribution.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Create geo rule via form",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Create geo rule via form",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-GEO-API-001",
+      "module": "Distribution",
+      "feature": "GET + POST + DELETE geo rule",
+      "priority": "P0",
+      "route": "/distribution/geo",
+      "automationSpec": "e2e/tests/api/demo-flow-apis.spec.js",
+      "automationStatus": "automated",
+      "testType": "api",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Call backend: GET + POST + DELETE geo rule",
+          "expected": "HTTP 2xx; valid JSON body"
+        }
+      ],
+      "expectedResult": "API contract satisfied — GET + POST + DELETE geo rule",
+      "apiEndpoints": [
+        "GET + POST + DELETE geo rule"
+      ]
+    },
+    {
+      "id": "TC-JRN-001",
+      "module": "Demo journey",
+      "feature": "Dashboard journey — KPIs, pipeline drill-down, catalog open",
+      "priority": "P0",
+      "route": "/dashboard",
+      "automationSpec": "e2e/tests/demo-journeys.spec.js",
+      "automationStatus": "automated",
+      "testType": "journey",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Open dashboard; wait for content and pipeline APIs",
+          "expected": "Completed in Playwright journey spec"
+        },
+        {
+          "step": 2,
+          "action": "KPI cards show live counts (not placeholders)",
+          "expected": "Completed in Playwright journey spec"
+        },
+        {
+          "step": 3,
+          "action": "Full queue navigates to ingest; recent catalog opens a title when rows exist",
+          "expected": "Completed in Playwright journey spec"
+        }
+      ],
+      "expectedResult": "Demo journey completed — Dashboard journey — KPIs, pipeline drill-down, catalog open",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-JRN-002",
+      "module": "Demo journey",
+      "feature": "Create title journey — wizard through finish and open detail",
+      "priority": "P0",
+      "route": "/content/create",
+      "automationSpec": "e2e/tests/demo-journeys.spec.js",
+      "automationStatus": "automated",
+      "testType": "journey",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Open dashboard; wait for content and pipeline APIs",
+          "expected": "Completed in Playwright journey spec"
+        },
+        {
+          "step": 2,
+          "action": "KPI cards show live counts (not placeholders)",
+          "expected": "Completed in Playwright journey spec"
+        },
+        {
+          "step": 3,
+          "action": "Full queue navigates to ingest; recent catalog opens a title when rows exist",
+          "expected": "Completed in Playwright journey spec"
+        },
+        {
+          "step": 4,
+          "action": "Create title metadata (POST /api/content)",
+          "expected": "Completed in Playwright journey spec"
+        },
+        {
+          "step": 5,
+          "action": "Skip upload → finish step",
+          "expected": "Completed in Playwright journey spec"
+        },
+        {
+          "step": 6,
+          "action": "Open content details for the new title",
+          "expected": "Completed in Playwright journey spec"
+        }
+      ],
+      "expectedResult": "Demo journey completed — Create title journey — wizard through finish and open detail",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-JRN-003",
+      "module": "Demo journey",
+      "feature": "Content library journey — search, playback allow, publish, processing",
+      "priority": "P0",
+      "route": "/content",
+      "automationSpec": "e2e/tests/demo-journeys.spec.js",
+      "automationStatus": "automated",
+      "testType": "journey",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Library search for seed title",
+          "expected": "Completed in Playwright journey spec"
+        },
+        {
+          "step": 2,
+          "action": "Playback preview: subscriber + Premium → allow decision",
+          "expected": "Completed in Playwright journey spec"
+        },
+        {
+          "step": 3,
+          "action": "Publish to catalog (PATCH)",
+          "expected": "Completed in Playwright journey spec"
+        },
+        {
+          "step": 4,
+          "action": "Processing tab lists jobs for title",
+          "expected": "Completed in Playwright journey spec"
+        }
+      ],
+      "expectedResult": "Demo journey completed — Content library journey — search, playback allow, publish, processing",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-JRN-004",
+      "module": "Demo journey",
+      "feature": "Rights journey — create, edit, CSV import, delete",
+      "priority": "P0",
+      "route": "/catalog/rights",
+      "automationSpec": "e2e/tests/demo-journeys.spec.js",
+      "automationStatus": "automated",
+      "testType": "journey",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Create rights window",
+          "expected": "Completed in Playwright journey spec"
+        },
+        {
+          "step": 2,
+          "action": "Edit window region and save",
+          "expected": "Completed in Playwright journey spec"
+        },
+        {
+          "step": 3,
+          "action": "Import CSV bulk row",
+          "expected": "Completed in Playwright journey spec"
+        },
+        {
+          "step": 4,
+          "action": "Delete the created window",
+          "expected": "Completed in Playwright journey spec"
+        }
+      ],
+      "expectedResult": "Demo journey completed — Rights journey — create, edit, CSV import, delete",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-JRN-005",
+      "module": "Demo journey",
+      "feature": "Pipeline journey — queue job and open processing",
+      "priority": "P0",
+      "route": "/pipeline/ingest",
+      "automationSpec": "e2e/tests/demo-journeys.spec.js",
+      "automationStatus": "automated",
+      "testType": "journey",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Queue transcode job for seed title",
+          "expected": "Completed in Playwright journey spec"
+        },
+        {
+          "step": 2,
+          "action": "Job appears in ingest list",
+          "expected": "Completed in Playwright journey spec"
+        },
+        {
+          "step": 3,
+          "action": "Open processing page for that content",
+          "expected": "Completed in Playwright journey spec"
+        }
+      ],
+      "expectedResult": "Demo journey completed — Pipeline journey — queue job and open processing",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-JRN-006",
+      "module": "Demo journey",
+      "feature": "Collections journey — create rail, add title, verify, cleanup",
+      "priority": "P0",
+      "route": "/collections",
+      "automationSpec": "e2e/tests/demo-journeys.spec.js",
+      "automationStatus": "automated",
+      "testType": "journey",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Create VOD rail",
+          "expected": "Completed in Playwright journey spec"
+        },
+        {
+          "step": 2,
+          "action": "Add seed title to rail (POST items)",
+          "expected": "Completed in Playwright journey spec"
+        },
+        {
+          "step": 3,
+          "action": "Verify title in rail table; delete rail",
+          "expected": "Completed in Playwright journey spec"
+        }
+      ],
+      "expectedResult": "Demo journey completed — Collections journey — create rail, add title, verify, cleanup",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-JRN-007",
+      "module": "Demo journey",
+      "feature": "Geo policy journey — create, edit, delete rule",
+      "priority": "P0",
+      "route": "/distribution/geo",
+      "automationSpec": "e2e/tests/demo-journeys.spec.js",
+      "automationStatus": "automated",
+      "testType": "journey",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Create geo rule",
+          "expected": "Completed in Playwright journey spec"
+        },
+        {
+          "step": 2,
+          "action": "Edit and save",
+          "expected": "Completed in Playwright journey spec"
+        },
+        {
+          "step": 3,
+          "action": "Delete rule",
+          "expected": "Completed in Playwright journey spec"
+        }
+      ],
+      "expectedResult": "Demo journey completed — Geo policy journey — create, edit, delete rule",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-JRN-008",
+      "module": "Demo journey",
+      "feature": "DRM journey — create, edit, delete profile",
+      "priority": "P0",
+      "route": "/distribution/drm",
+      "automationSpec": "e2e/tests/demo-journeys.spec.js",
+      "automationStatus": "automated",
+      "testType": "journey",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Create DRM profile",
+          "expected": "Completed in Playwright journey spec"
+        },
+        {
+          "step": 2,
+          "action": "Edit label",
+          "expected": "Completed in Playwright journey spec"
+        },
+        {
+          "step": 3,
+          "action": "Delete profile",
+          "expected": "Completed in Playwright journey spec"
+        }
+      ],
+      "expectedResult": "Demo journey completed — DRM journey — create, edit, delete profile",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-JRN-009",
+      "module": "Demo journey",
+      "feature": "Live & EPG journey — create, edit, delete channel",
+      "priority": "P0",
+      "route": "/distribution/live",
+      "automationSpec": "e2e/tests/demo-journeys.spec.js",
+      "automationStatus": "automated",
+      "testType": "journey",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Create live channel with unique EPG id",
+          "expected": "Completed in Playwright journey spec"
+        },
+        {
+          "step": 2,
+          "action": "Edit channel name",
+          "expected": "Completed in Playwright journey spec"
+        },
+        {
+          "step": 3,
+          "action": "Delete channel",
+          "expected": "Completed in Playwright journey spec"
+        }
+      ],
+      "expectedResult": "Demo journey completed — Live & EPG journey — create, edit, delete channel",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-JRN-010",
+      "module": "Demo journey",
+      "feature": "Subscriptions journey — plan + entitlement rule",
+      "priority": "P0",
+      "route": "/subscriptions",
+      "automationSpec": "e2e/tests/demo-journeys.spec.js",
+      "automationStatus": "automated",
+      "testType": "journey",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Create subscription plan",
+          "expected": "Completed in Playwright journey spec"
+        },
+        {
+          "step": 2,
+          "action": "Add entitlement rule for that plan (India region)",
+          "expected": "Completed in Playwright journey spec"
+        },
+        {
+          "step": 3,
+          "action": "Rule visible in matrix; delete plan (cascade or manual cleanup)",
+          "expected": "Completed in Playwright journey spec"
+        }
+      ],
+      "expectedResult": "Demo journey completed — Subscriptions journey — plan + entitlement rule",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-JRN-011",
+      "module": "Demo journey",
+      "feature": "Ad configuration journey — create scenario",
+      "priority": "P0",
+      "route": "/ads",
+      "automationSpec": "e2e/tests/demo-journeys.spec.js",
+      "automationStatus": "automated",
+      "testType": "journey",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Create ad scenario (POST)",
+          "expected": "Completed in Playwright journey spec"
+        },
+        {
+          "step": 2,
+          "action": "Scenario listed in table",
+          "expected": "Completed in Playwright journey spec"
+        }
+      ],
+      "expectedResult": "Demo journey completed — Ad configuration journey — create scenario",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-JRN-012",
+      "module": "Demo journey",
+      "feature": "Moderation journey — create case and approve",
+      "priority": "P0",
+      "route": "/moderation",
+      "automationSpec": "e2e/tests/demo-journeys.spec.js",
+      "automationStatus": "automated",
+      "testType": "journey",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Create ad scenario (POST)",
+          "expected": "Completed in Playwright journey spec"
+        },
+        {
+          "step": 2,
+          "action": "Scenario listed in table",
+          "expected": "Completed in Playwright journey spec"
+        },
+        {
+          "step": 3,
+          "action": "Create moderation case",
+          "expected": "Completed in Playwright journey spec"
+        },
+        {
+          "step": 4,
+          "action": "Select case in queue",
+          "expected": "Completed in Playwright journey spec"
+        },
+        {
+          "step": 5,
+          "action": "Approve selected → status Approved",
+          "expected": "Completed in Playwright journey spec"
+        }
+      ],
+      "expectedResult": "Demo journey completed — Moderation journey — create case and approve",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-JRN-013",
+      "module": "Demo journey",
+      "feature": "Users journey — invite and change role",
+      "priority": "P0",
+      "route": "/users",
+      "automationSpec": "e2e/tests/demo-journeys.spec.js",
+      "automationStatus": "automated",
+      "testType": "journey",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Invite user via IAM API",
+          "expected": "Completed in Playwright journey spec"
+        },
+        {
+          "step": 2,
+          "action": "Change role on roster row (PATCH user)",
+          "expected": "Completed in Playwright journey spec"
+        }
+      ],
+      "expectedResult": "Demo journey completed — Users journey — invite and change role",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-JRN-014",
+      "module": "Demo journey",
+      "feature": "Organizations journey — manage tenant and save general",
+      "priority": "P0",
+      "route": "/platform/tenants",
+      "automationSpec": "e2e/tests/demo-journeys.spec.js",
+      "automationStatus": "automated",
+      "testType": "journey",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Open Manage on demo tenant",
+          "expected": "Completed in Playwright journey spec"
+        },
+        {
+          "step": 2,
+          "action": "Update display name and save general (PATCH tenant)",
+          "expected": "Completed in Playwright journey spec"
+        }
+      ],
+      "expectedResult": "Demo journey completed — Organizations journey — manage tenant and save general",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-JRN-015",
+      "module": "Demo journey",
+      "feature": "Revenue journey — breakdown load and CSV export",
+      "priority": "P0",
+      "route": "/insights/revenue",
+      "automationSpec": "e2e/tests/demo-journeys.spec.js",
+      "automationStatus": "automated",
+      "testType": "journey",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Load revenue breakdown API",
+          "expected": "Completed in Playwright journey spec"
+        },
+        {
+          "step": 2,
+          "action": "Download CSV when rows exist (or assert empty state)",
+          "expected": "Completed in Playwright journey spec"
+        }
+      ],
+      "expectedResult": "Demo journey completed — Revenue journey — breakdown load and CSV export",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-LIVE-001",
+      "module": "Distribution",
+      "feature": "Live & EPG page loads channels",
+      "priority": "P0",
+      "route": "/distribution/live",
+      "automationSpec": "e2e/tests/distribution.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Live & EPG page loads channels",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Live & EPG page loads channels",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-LIVE-002",
+      "module": "Distribution",
+      "feature": "Create channel via API",
+      "priority": "P1",
+      "route": "/distribution/live",
+      "automationSpec": "e2e/tests/distribution.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Create channel via API",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Create channel via API",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-LIVE-API-001",
+      "module": "Distribution",
+      "feature": "GET + POST + DELETE live channel",
+      "priority": "P0",
+      "route": "/distribution/live",
+      "automationSpec": "e2e/tests/api/demo-flow-apis.spec.js",
+      "automationStatus": "automated",
+      "testType": "api",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Call backend: GET + POST + DELETE live channel",
+          "expected": "HTTP 2xx; valid JSON body"
+        }
+      ],
+      "expectedResult": "API contract satisfied — GET + POST + DELETE live channel",
+      "apiEndpoints": [
+        "GET + POST + DELETE live channel"
+      ]
+    },
+    {
+      "id": "TC-MOD-001",
+      "module": "Operations",
+      "feature": "Moderation queue loads",
+      "priority": "P0",
+      "route": "/moderation",
+      "automationSpec": "e2e/tests/operations.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Moderation queue loads",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Moderation queue loads",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-MOD-002",
+      "module": "Operations",
+      "feature": "New case form creates case",
+      "priority": "P1",
+      "route": "/moderation",
+      "automationSpec": "e2e/tests/operations.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: New case form creates case",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — New case form creates case",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-MOD-003",
+      "module": "Operations",
+      "feature": "Export queue control",
+      "priority": "P1",
+      "route": "/moderation",
+      "automationSpec": "e2e/tests/operations.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Export queue control",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Export queue control",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-MOD-API-001",
+      "module": "Operations",
+      "feature": "GET /api/moderation/queue",
+      "priority": "P0",
+      "route": "/moderation",
+      "automationSpec": "e2e/tests/api/demo-flow-apis.spec.js",
+      "automationStatus": "automated",
+      "testType": "api",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Call backend: GET /api/moderation/queue",
+          "expected": "HTTP 2xx; valid JSON body"
+        }
+      ],
+      "expectedResult": "API contract satisfied — GET /api/moderation/queue",
+      "apiEndpoints": [
+        "GET /api/moderation/queue"
+      ]
+    },
+    {
+      "id": "TC-MOD-API-002",
+      "module": "Operations",
+      "feature": "POST moderation case",
+      "priority": "P0",
+      "route": "/moderation",
+      "automationSpec": "e2e/tests/api/demo-flow-apis.spec.js",
+      "automationStatus": "automated",
+      "testType": "api",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Call backend: POST moderation case",
+          "expected": "HTTP 2xx; valid JSON body"
+        }
+      ],
+      "expectedResult": "API contract satisfied — POST moderation case",
+      "apiEndpoints": [
+        "POST moderation case"
+      ]
+    },
+    {
+      "id": "TC-PIPE-001",
+      "module": "Pipeline",
+      "feature": "Ingest jobs queue loads",
+      "priority": "P0",
+      "route": "/pipeline/ingest",
+      "automationSpec": "e2e/tests/pipeline.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Ingest jobs queue loads",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Ingest jobs queue loads",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-PIPE-002",
+      "module": "Pipeline",
+      "feature": "Queue job panel opens with form fields",
+      "priority": "P1",
+      "route": "/pipeline/ingest",
+      "automationSpec": "e2e/tests/pipeline.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Queue job panel opens with form fields",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Queue job panel opens with form fields",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-PIPE-003",
+      "module": "Pipeline",
+      "feature": "Queue job submits to pipeline API",
+      "priority": "P1",
+      "route": "/pipeline/ingest",
+      "automationSpec": "e2e/tests/pipeline.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Queue job submits to pipeline API",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Queue job submits to pipeline API",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-PIPE-API-001",
+      "module": "Pipeline",
+      "feature": "GET /api/pipeline/jobs",
+      "priority": "P0",
+      "route": "/pipeline/ingest",
+      "automationSpec": "e2e/tests/api/demo-flow-apis.spec.js",
+      "automationStatus": "automated",
+      "testType": "api",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Call backend: GET /api/pipeline/jobs",
+          "expected": "HTTP 2xx; valid JSON body"
+        }
+      ],
+      "expectedResult": "API contract satisfied — GET /api/pipeline/jobs",
+      "apiEndpoints": [
+        "GET /api/pipeline/jobs"
+      ]
+    },
+    {
+      "id": "TC-PIPE-API-002",
+      "module": "Pipeline",
+      "feature": "POST queue job for seed content",
+      "priority": "P0",
+      "route": "/pipeline/ingest",
+      "automationSpec": "e2e/tests/api/demo-flow-apis.spec.js",
+      "automationStatus": "automated",
+      "testType": "api",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Call backend: POST queue job for seed content",
+          "expected": "HTTP 2xx; valid JSON body"
+        }
+      ],
+      "expectedResult": "API contract satisfied — POST queue job for seed content",
+      "apiEndpoints": [
+        "POST queue job for seed content"
+      ]
+    },
+    {
+      "id": "TC-PLAYBACK-001",
+      "module": "Content",
+      "feature": "Title detail shows playback preview",
+      "priority": "P0",
+      "route": "/content/:id",
+      "automationSpec": "e2e/tests/content-detail.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Title detail shows playback preview",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Title detail shows playback preview",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-PLAYBACK-002",
+      "module": "Content",
+      "feature": "Run preview calls playback-decision API",
+      "priority": "P1",
+      "route": "/content/:id",
+      "automationSpec": "e2e/tests/content-detail.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Run preview calls playback-decision API",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Run preview calls playback-decision API",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-QA-001",
+      "module": "QA Hub",
+      "feature": "QA Automation hub loads catalog",
+      "priority": "P0",
+      "route": "/operations/qa",
+      "automationSpec": "e2e/tests/qa-hub.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: QA Automation hub loads catalog",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — QA Automation hub loads catalog",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-QA-002",
+      "module": "QA Hub",
+      "feature": "Expand test case shows steps",
+      "priority": "P1",
+      "route": "/operations/qa",
+      "automationSpec": "e2e/tests/qa-hub.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Expand test case shows steps",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Expand test case shows steps",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-QA-003",
+      "module": "QA Hub",
+      "feature": "Download CSV control",
+      "priority": "P1",
+      "route": "/operations/qa",
+      "automationSpec": "e2e/tests/qa-hub.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Download CSV control",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Download CSV control",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-QA-API-001",
+      "module": "QA Hub",
+      "feature": "GET /api/qa/catalog",
+      "priority": "P0",
+      "route": "/operations/qa",
+      "automationSpec": "e2e/tests/api/demo-flow-apis.spec.js",
+      "automationStatus": "automated",
+      "testType": "api",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Call backend: GET /api/qa/catalog",
+          "expected": "HTTP 2xx; valid JSON body"
+        }
+      ],
+      "expectedResult": "API contract satisfied — GET /api/qa/catalog",
+      "apiEndpoints": [
+        "GET /api/qa/catalog"
+      ]
+    },
+    {
+      "id": "TC-REV-001",
+      "module": "Insights",
+      "feature": "Revenue insights page loads",
+      "priority": "P0",
+      "route": "/insights/revenue",
+      "automationSpec": "e2e/tests/insights.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Revenue insights page loads",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Revenue insights page loads",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-REV-002",
+      "module": "Insights",
+      "feature": "Download CSV button enabled after load",
+      "priority": "P1",
+      "route": "/insights/revenue",
+      "automationSpec": "e2e/tests/insights.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Download CSV button enabled after load",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Download CSV button enabled after load",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-REV-003",
+      "module": "Insights",
+      "feature": "Revenue table shows stream rows or empty state",
+      "priority": "P1",
+      "route": "/insights/revenue",
+      "automationSpec": "e2e/tests/insights.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Revenue table shows stream rows or empty state",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Revenue table shows stream rows or empty state",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-REV-API-001",
+      "module": "Insights",
+      "feature": "GET revenue breakdown",
+      "priority": "P0",
+      "route": "/insights/revenue",
+      "automationSpec": "e2e/tests/api/demo-flow-apis.spec.js",
+      "automationStatus": "automated",
+      "testType": "api",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Call backend: GET revenue breakdown",
+          "expected": "HTTP 2xx; valid JSON body"
+        }
+      ],
+      "expectedResult": "API contract satisfied — GET revenue breakdown",
+      "apiEndpoints": [
+        "GET revenue breakdown"
+      ]
+    },
+    {
+      "id": "TC-RIGHTS-001",
+      "module": "Catalog",
+      "feature": "Rights page loads list from API",
+      "priority": "P0",
+      "route": "/catalog/rights",
+      "automationSpec": "e2e/tests/rights.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Rights page loads list from API",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Rights page loads list from API",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-RIGHTS-002",
+      "module": "Catalog",
+      "feature": "Add window form creates via API",
+      "priority": "P1",
+      "route": "/catalog/rights",
+      "automationSpec": "e2e/tests/rights.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Add window form creates via API",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Add window form creates via API",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-RIGHTS-003",
+      "module": "Catalog",
+      "feature": "CSV import control visible",
+      "priority": "P1",
+      "route": "/catalog/rights",
+      "automationSpec": "e2e/tests/rights.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: CSV import control visible",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — CSV import control visible",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-RIGHTS-004",
+      "module": "Catalog",
+      "feature": "Refresh reloads rights list",
+      "priority": "P1",
+      "route": "/catalog/rights",
+      "automationSpec": "e2e/tests/rights.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Refresh reloads rights list",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Refresh reloads rights list",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-RIGHTS-API-001",
+      "module": "Catalog",
+      "feature": "GET /api/rights-windows",
+      "priority": "P0",
+      "route": "/catalog/rights",
+      "automationSpec": "e2e/tests/api/demo-flow-apis.spec.js",
+      "automationStatus": "automated",
+      "testType": "api",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Call backend: GET /api/rights-windows",
+          "expected": "HTTP 2xx; valid JSON body"
+        }
+      ],
+      "expectedResult": "API contract satisfied — GET /api/rights-windows",
+      "apiEndpoints": [
+        "GET /api/rights-windows"
+      ]
+    },
+    {
+      "id": "TC-RIGHTS-API-002",
+      "module": "Catalog",
+      "feature": "POST + DELETE rights window",
+      "priority": "P0",
+      "route": "/catalog/rights",
+      "automationSpec": "e2e/tests/api/demo-flow-apis.spec.js",
+      "automationStatus": "automated",
+      "testType": "api",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Call backend: POST + DELETE rights window",
+          "expected": "HTTP 2xx; valid JSON body"
+        }
+      ],
+      "expectedResult": "API contract satisfied — POST + DELETE rights window",
+      "apiEndpoints": [
+        "POST + DELETE rights window"
+      ]
+    },
+    {
+      "id": "TC-SUBS-001",
+      "module": "Monetization",
+      "feature": "Subscriptions page loads plans",
+      "priority": "P0",
+      "route": "/subscriptions",
+      "automationSpec": "e2e/tests/monetization.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Subscriptions page loads plans",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Subscriptions page loads plans",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-SUBS-002",
+      "module": "Monetization",
+      "feature": "Entitlement matrix section visible",
+      "priority": "P1",
+      "route": "/subscriptions",
+      "automationSpec": "e2e/tests/monetization.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Entitlement matrix section visible",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Entitlement matrix section visible",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-SUBS-003",
+      "module": "Monetization",
+      "feature": "Create plan form submits",
+      "priority": "P1",
+      "route": "/subscriptions",
+      "automationSpec": "e2e/tests/monetization.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Create plan form submits",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Create plan form submits",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-SUBS-004",
+      "module": "Monetization",
+      "feature": "Payment rails section loads",
+      "priority": "P1",
+      "route": "/subscriptions",
+      "automationSpec": "e2e/tests/monetization.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Payment rails section loads",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Payment rails section loads",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-SUBS-API-001",
+      "module": "Monetization",
+      "feature": "GET plans + entitlements + payment-rails",
+      "priority": "P0",
+      "route": "/subscriptions",
+      "automationSpec": "e2e/tests/api/demo-flow-apis.spec.js",
+      "automationStatus": "automated",
+      "testType": "api",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Call backend: GET plans + entitlements + payment-rails",
+          "expected": "HTTP 2xx; valid JSON body"
+        }
+      ],
+      "expectedResult": "API contract satisfied — GET plans + entitlements + payment-rails",
+      "apiEndpoints": [
+        "GET plans + entitlements + payment-rails"
+      ]
+    },
+    {
+      "id": "TC-SUBS-API-002",
+      "module": "Monetization",
+      "feature": "POST plan + DELETE",
+      "priority": "P0",
+      "route": "/subscriptions",
+      "automationSpec": "e2e/tests/api/demo-flow-apis.spec.js",
+      "automationStatus": "automated",
+      "testType": "api",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Call backend: POST plan + DELETE",
+          "expected": "HTTP 2xx; valid JSON body"
+        }
+      ],
+      "expectedResult": "API contract satisfied — POST plan + DELETE",
+      "apiEndpoints": [
+        "POST plan + DELETE"
+      ]
+    },
+    {
+      "id": "TC-TENANT-001",
+      "module": "Platform",
+      "feature": "Organizations page loads tenants",
+      "priority": "P0",
+      "route": "/platform/tenants",
+      "automationSpec": "e2e/tests/platform.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Organizations page loads tenants",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Organizations page loads tenants",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-TENANT-002",
+      "module": "Platform",
+      "feature": "Add organization opens provision modal",
+      "priority": "P1",
+      "route": "/platform/tenants",
+      "automationSpec": "e2e/tests/platform.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Add organization opens provision modal",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Add organization opens provision modal",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-TENANT-003",
+      "module": "Platform",
+      "feature": "Manage demo tenant dialog",
+      "priority": "P1",
+      "route": "/platform/tenants",
+      "automationSpec": "e2e/tests/platform.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Manage demo tenant dialog",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Manage demo tenant dialog",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-TENANT-API-001",
+      "module": "Platform",
+      "feature": "GET /api/platform/tenants",
+      "priority": "P0",
+      "route": "/platform/tenants",
+      "automationSpec": "e2e/tests/api/demo-flow-apis.spec.js",
+      "automationStatus": "automated",
+      "testType": "api",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Call backend: GET /api/platform/tenants",
+          "expected": "HTTP 2xx; valid JSON body"
+        }
+      ],
+      "expectedResult": "API contract satisfied — GET /api/platform/tenants",
+      "apiEndpoints": [
+        "GET /api/platform/tenants"
+      ]
+    },
+    {
+      "id": "TC-TENANT-API-002",
+      "module": "Platform",
+      "feature": "GET /api/platform/tenants/demo",
+      "priority": "P0",
+      "route": "/platform/tenants",
+      "automationSpec": "e2e/tests/api/demo-flow-apis.spec.js",
+      "automationStatus": "automated",
+      "testType": "api",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Call backend: GET /api/platform/tenants/demo",
+          "expected": "HTTP 2xx; valid JSON body"
+        }
+      ],
+      "expectedResult": "API contract satisfied — GET /api/platform/tenants/demo",
+      "apiEndpoints": [
+        "GET /api/platform/tenants/demo"
+      ]
+    },
+    {
+      "id": "TC-USERS-001",
+      "module": "Operations",
+      "feature": "User management loads roster",
+      "priority": "P0",
+      "route": "/users",
+      "automationSpec": "e2e/tests/operations.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: User management loads roster",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — User management loads roster",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-USERS-002",
+      "module": "Operations",
+      "feature": "Invite form fields present",
+      "priority": "P1",
+      "route": "/users",
+      "automationSpec": "e2e/tests/operations.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Invite form fields present",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Invite form fields present",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-USERS-003",
+      "module": "Operations",
+      "feature": "Role dropdown on existing user",
+      "priority": "P1",
+      "route": "/users",
+      "automationSpec": "e2e/tests/operations.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Role dropdown on existing user",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Role dropdown on existing user",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-USERS-004",
+      "module": "Operations",
+      "feature": "Invite user form submits to IAM API",
+      "priority": "P1",
+      "route": "/users",
+      "automationSpec": "e2e/tests/operations.spec.js",
+      "automationStatus": "automated",
+      "testType": "ui",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate and interact: Invite user form submits to IAM API",
+          "expected": "UI reflects API result without fatal error"
+        }
+      ],
+      "expectedResult": "Screen behavior verified — Invite user form submits to IAM API",
+      "apiEndpoints": []
+    },
+    {
+      "id": "TC-USERS-API-001",
+      "module": "Operations",
+      "feature": "GET /api/iam/users + roles",
+      "priority": "P0",
+      "route": "/users",
+      "automationSpec": "e2e/tests/api/demo-flow-apis.spec.js",
+      "automationStatus": "automated",
+      "testType": "api",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Call backend: GET /api/iam/users + roles",
+          "expected": "HTTP 2xx; valid JSON body"
+        }
+      ],
+      "expectedResult": "API contract satisfied — GET /api/iam/users + roles",
+      "apiEndpoints": [
+        "GET /api/iam/users + roles"
+      ]
+    },
+    {
+      "id": "TC-USERS-API-002",
+      "module": "Operations",
+      "feature": "POST invite user",
+      "priority": "P0",
+      "route": "/users",
+      "automationSpec": "e2e/tests/api/demo-flow-apis.spec.js",
+      "automationStatus": "automated",
+      "testType": "api",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Call backend: POST invite user",
+          "expected": "HTTP 2xx; valid JSON body"
+        }
+      ],
+      "expectedResult": "API contract satisfied — POST invite user",
+      "apiEndpoints": [
+        "POST invite user"
+      ]
+    }
+  ]
+}

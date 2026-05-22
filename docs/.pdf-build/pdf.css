@@ -1,0 +1,18 @@
+
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11pt; line-height: 1.45; color: #1e293b; max-width: 100%; margin: 0 auto; padding: 0.45in 0.55in; }
+h1 { color: #4c1d95; font-size: 22pt; border-bottom: 2px solid #7c3aed; padding-bottom: 0.2em; page-break-after: avoid; }
+h2 { color: #5b21b6; font-size: 15pt; margin-top: 1.35em; page-break-after: avoid; }
+h3 { color: #334155; font-size: 12pt; page-break-after: avoid; }
+p { margin: 0.55em 0; }
+table { border-collapse: collapse; width: 100%; margin: 0.85em 0; font-size: 9.5pt; page-break-inside: avoid; }
+th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; vertical-align: top; }
+th { background: #f1f5f9; font-weight: 600; }
+tr:nth-child(even) td { background: #f8fafc; }
+figure.architecture-figure { margin: 1.2em 0 1.6em; page-break-inside: avoid; text-align: center; }
+figure.architecture-figure img { max-width: 100%; width: 100%; height: auto; border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; }
+figure.architecture-figure figcaption { margin-top: 0.6em; font-size: 10pt; color: #64748b; font-weight: 600; }
+pre { background: #f8fafc; color: #334155; border: 1px solid #e2e8f0; padding: 10px 12px; border-radius: 8px; font-size: 8.5pt; page-break-inside: avoid; white-space: pre-wrap; }
+hr { border: none; border-top: 1px solid #e2e8f0; margin: 1.25em 0; }
+ul, ol { margin: 0.45em 0; padding-left: 1.35em; }
+li { margin: 0.2em 0; }
+@page { size: A4; margin: 14mm 12mm 16mm 12mm; }

@@ -1,0 +1,12 @@
+flowchart TD
+  A[Playback request] --> B[Geo policy rules]
+  B --> C[Rights windows]
+  C --> D{Subscriber with plan?}
+  D -->|Yes| E[Product pack entitlements]
+  D -->|No| F[Monetization mode AVOD/TVOD/Free]
+  E --> G[Parental and classification]
+  F --> G
+  G --> H[DRM policies]
+  H --> I[CDN routing or override]
+  I --> J[Ad scenario on title]
+  J --> K[Allow / Deny response]

@@ -1,0 +1,1553 @@
+// Prisma schema — OTT CMS Platform
+// learn more: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------------
+// ENUMS
+// ---------------------------------------------------------------------------
+
+enum PermissionKey {
+  content_read
+  content_write
+  pipeline_read
+  pipeline_write
+  distribution_read
+  distribution_write
+  monetization_read
+  monetization_write
+  ops_read
+  ops_write
+  platform_admin
+  moderation_read
+  moderation_write
+  personalization_write
+  analytics_export
+}
+
+enum PipelineJobType {
+  ingest
+  transcode
+  package
+  qc
+  live_vod
+}
+
+enum PipelineJobStatus {
+  queued
+  running
+  succeeded
+  failed
+}
+
+enum ApprovalStatus {
+  requested
+  approved
+  rejected
+  expired
+  applied
+}
+
+enum GROCaseLevel {
+  L1
+  L2
+  L3
+}
+
+enum GROCaseStatus {
+  submitted
+  acknowledged
+  resolved
+  escalated
+  closed
+}
+
+enum LiveEventStatus {
+  planned
+  pre_show
+  live
+  post_show
+  archived
+  cancelled
+}
+
+enum ContentClassificationTier {
+  U
+  UA7
+  UA13
+  UA16
+  A
+}
+
+// ---------------------------------------------------------------------------
+// CORE TENANT / IAM
+// ---------------------------------------------------------------------------
+
+model Tenant {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  name      String
+  disabled  Boolean  @default(false)
+  disabledAt DateTime?
+  primaryDomain String?
+  branding  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  quota                TenantQuota?
+  tenantDomains        TenantDomain[]
+  tenantSecrets        TenantSecret[]
+
+  contents             Content[]
+  auditEvents          AuditEvent[]
+  memberships          Membership[]
+  roles                Role[]
+  seasons              Season[]
+  episodes             Episode[]
+  pipelineJobs         PipelineJob[]
+  transcodeProfiles    TranscodeProfile[]
+  qcPolicies           QcPolicy[]
+  storagePolicies      StoragePolicy[]
+  drmPolicies          DrmPolicy[]
+  geoPolicyRules       GeoPolicyRule[]
+  liveChannels         LiveChannel[]
+  epgPrograms          EpgProgram[]
+  catchupPolicies      CatchupPolicy[]
+  subscriptionPlans    SubscriptionPlan[]
+  productPacks         ProductPack[]
+  entitlementRules     EntitlementRule[]
+  paymentRails         PaymentRail[]
+  coupons              Coupon[]
+  taxRails             TaxRail[]
+  fastChannels         FastChannel[]
+  ssaiConfigs          SsaiConfig[]
+  adScenarios          AdScenario[]
+  adCreatives          AdCreative[]
+  targetingKeys        TargetingKey[]
+  genreBlacklist       GenreBlacklistItem[]
+  adPolicy             TenantAdPolicy?
+  webhookEndpoints     WebhookEndpoint[]
+  webhookDeliveries    WebhookDelivery[]
+  integrations         IntegrationConnection[]
+  featureFlags         FeatureFlag[]
+  tags                 Tag[]
+  collections          Collection[]
+  rightsWindows        RightsWindow[]
+  localeVariants       LocaleVariant[]
+  approvalRequests     ApprovalRequest[]
+  recStrategies        RecommendationStrategy[]
+  experiments          Experiment[]
+  viewerProfiles       ViewerProfileTemplate[]
+  pointsRules          PointsRule[]
+  badges               Badge[]
+  challenges           Challenge[]
+  rewards              Reward[]
+  scheduledReports     ScheduledReport[]
+  notifCampaigns       NotificationCampaign[]
+  notifTemplates       NotificationTemplate[]
+  contentClassifications ContentClassification[]
+  groCases             GROCase[]
+  complianceOfficers   ComplianceOfficer[]
+  captionTracks        CaptionTrack[]
+  accessibilityPolicies AccessibilityPolicy[]
+  calendarEvents       CalendarEvent[]
+  windowingChains      WindowingChain[]
+  partners             Partner[]
+  cdnProviders         CDNProvider[]
+  cdnRoutingRules      CDNRoutingRule[]
+  cdnFailoverEvents    CDNFailoverEvent[]
+  liveEvents           LiveEvent[]
+  userInvites          UserInvite[]
+  privacyPrograms      PrivacyProgram[]
+  aiContentJobs        AiContentJob[]
+  regionalComplianceRules RegionalComplianceRule[]
+  moderationCases      ModerationCase[]
+}
+
+/// Per-tenant limits (null = unlimited). Enforced at API layer where implemented.
+model TenantQuota {
+  id                        String   @id @default(cuid())
+  tenantId                  String   @unique
+  tenant                    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  maxAssets                 Int?
+  maxProcessingMinutesMonth Int?
+  maxEventsPerDay           Int?
+  allowedRegionCodes        String[] @default([])
+  createdAt                 DateTime @default(now())
+  updatedAt                 DateTime @updatedAt
+}
+
+model TenantDomain {
+  id        String   @id @default(cuid())
+  tenantId  String
+  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  hostname  String
+  isPrimary Boolean  @default(false)
+  verified  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([tenantId, hostname])
+  @@index([tenantId])
+}
+
+/// Secret values stored encrypted at rest (AES-256-GCM). Never returned by list APIs.
+model TenantSecret {
+  id         String   @id @default(cuid())
+  tenantId   String
+  tenant     Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  name       String
+  ciphertext String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([tenantId, name])
+  @@index([tenantId])
+}
+
+model RegionalComplianceRule {
+  id              String   @id @default(cuid())
+  tenantId        String
+  tenant          Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  region          String
+  rulesSummary    String
+  certification   String   @default("")
+  status          String   @default("Compliant")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@unique([tenantId, region])
+  @@index([tenantId])
+}
+
+model ModerationCase {
+  id          String   @id @default(cuid())
+  tenantId    String
+  tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  caseCode    String
+  title       String
+  reason      String
+  severity    String   @default("Medium")
+  source      String
+  status      String   @default("Pending")
+  contentId   String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([tenantId, caseCode])
+  @@index([tenantId, status])
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String   @default("")
+  passwordHash String
+  status       String   @default("active") // active|invited|suspended
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  memberships Membership[]
+  auditEvents AuditEvent[] @relation("AuditActor")
+}
+
+model Role {
+  id          String         @id @default(cuid())
+  tenantId    String
+  tenant      Tenant         @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  name        String
+  permissions PermissionKey[]
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  memberships Membership[]
+
+  @@unique([tenantId, name])
+  @@index([tenantId])
+}
+
+model Membership {
+  id        String   @id @default(cuid())
+  tenantId  String
+  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  roleId    String
+  role      Role     @relation(fields: [roleId], references: [id], onDelete: Restrict)
+  createdAt DateTime @default(now())
+
+  @@unique([tenantId, userId])
+  @@index([tenantId])
+  @@index([userId])
+}
+
+model UserInvite {
+  id        String   @id @default(cuid())
+  tenantId  String
+  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  email     String
+  roleId    String
+  token     String   @unique @default(cuid())
+  expiresAt DateTime
+  accepted  Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@unique([tenantId, email])
+  @@index([tenantId])
+  @@index([token])
+}
+
+model ApprovalRequest {
+  id          String         @id @default(cuid())
+  tenantId    String
+  tenant      Tenant         @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  requestedBy String
+  action      String
+  targetType  String
+  targetId    String
+  payload     Json
+  status      ApprovalStatus @default(requested)
+  reviewedBy  String?
+  reviewNote  String?
+  expiresAt   DateTime
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  @@index([tenantId, status])
+}
+
+model FeatureFlag {
+  id        String   @id @default(cuid())
+  tenantId  String
+  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  key       String
+  enabled   Boolean  @default(false)
+  rollout   Int      @default(100) // percent 0-100
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([tenantId, key])
+  @@index([tenantId])
+}
+
+// ---------------------------------------------------------------------------
+// CONTENT & CATALOG
+// ---------------------------------------------------------------------------
+
+model Content {
+  id               String   @id
+  tenantId         String
+  tenant           Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  title            String
+  type             String
+  genre            String
+  status           String
+  region           String
+  monetization     String
+  /** Catalog access mode shown to operators (Free, Subscription Only, Rental, Purchase). */
+  accessType       String?
+  /** Display price for rentals (e.g. ₹199, $4.99). */
+  tvodRentalPrice  String?
+  /** Display price for purchases. */
+  tvodPurchasePrice String?
+  updatedAtLabel   String?
+  language         String?
+  description      String?
+  releaseDate      String?
+  ageRating        String?
+  tags             String[]
+  publishingStatus String?
+  visibility       String?
+  sourceFile       String?
+  /** S3 object key for mezzanine (for presigned preview). Set on source upload. */
+  sourceObjectKey  String?
+  posterKey        String?
+  bannerKey        String?
+  thumbnailKey     String?
+  outputManifest   String?
+  subtitles        String[]
+  performanceMetric String?
+  performanceRevenue String?
+  hasEpisodes      Boolean  @default(false)
+  adControls       Json?
+  activity         String[]
+  processing       Json?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  seasons        Season[]
+  episodes       Episode[]
+  pipelineJobs   PipelineJob[]
+  contentCollections ContentCollection[]
+  rightsWindows  RightsWindow[]
+  localeVariants LocaleVariant[]
+  classification ContentClassification?
+  captionTracks  CaptionTrack[]
+
+  /** Optional monetization / ad decisioning scenario (VAST templates, coverage rules). */
+  /** When set, playback / packaging prefers this CDN regardless of routing rules (FR-CDN-06). */
+  cdnOverrideProviderId String?
+  cdnOverrideProvider   CDNProvider? @relation(fields: [cdnOverrideProviderId], references: [id], onDelete: SetNull)
+
+  adScenarioId String?
+  adScenario   AdScenario? @relation(fields: [adScenarioId], references: [id], onDelete: SetNull)
+  /** Resolved cue timeline + VAST URLs, refreshed after package or metadata changes. */
+  adBreakPlan    Json?
+  /** Binds tenant {@link AdCreative} rows to break types: preroll / midroll list / postroll. */
+  adCustomBindings Json?
+
+  @@index([tenantId])
+  @@index([adScenarioId])
+  @@index([status])
+  @@index([type])
+  @@index([region])
+  @@index([monetization])
+}
+
+model Season {
+  id            String   @id @default(cuid())
+  tenantId      String
+  tenant        Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  contentId     String
+  content       Content  @relation(fields: [contentId], references: [id], onDelete: Cascade)
+  name          String
+  seasonNo      Int
+  status        String
+  episodesCount Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  episodes Episode[]
+
+  @@unique([tenantId, contentId, seasonNo])
+  @@index([tenantId, contentId])
+}
+
+model Episode {
+  id          String   @id
+  tenantId    String
+  tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  contentId   String
+  content     Content  @relation(fields: [contentId], references: [id], onDelete: Cascade)
+  seasonId    String?
+  season      Season?  @relation(fields: [seasonId], references: [id], onDelete: SetNull)
+  episodeNo   String
+  title       String
+  duration    String
+  status      String
+  releaseDate String?
+  processing  String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([tenantId, contentId])
+  @@index([tenantId, seasonId])
+}
+
+model Tag {
+  id        String   @id @default(cuid())
+  tenantId  String
+  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  name      String
+  category  String   @default("general")
+  curated   Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@unique([tenantId, name])
+  @@index([tenantId])
+}
+
+model Collection {
+  id          String   @id @default(cuid())
+  tenantId    String
+  tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  name        String
+  description String?
+  surface     String   @default("home") // home|search|genre|live|detail|mobile|web
+  /** What this rail carries: VOD IDs, live channel IDs, or both (mixed strip). */
+  railKind    String   @default("content") // content|live_channels|mixed
+  /** Stable key for client apps, e.g. home.hero, live.strip, top10.movies */
+  clientKey   String?
+  /** Rail-level payload for apps: display title, subtitle, layout, badges, etc. */
+  appMetadata Json?
+  status      String   @default("draft")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  items         ContentCollection[]
+  channelItems  CollectionLiveChannelItem[]
+
+  @@unique([tenantId, name])
+  @@index([tenantId])
+  @@index([tenantId, clientKey])
+}
+
+model ContentCollection {
+  id           String     @id @default(cuid())
+  collectionId String
+  collection   Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+  contentId    String
+  content      Content    @relation(fields: [contentId], references: [id], onDelete: Cascade)
+  position     Int        @default(0)
+  /** Per-title overrides for apps: badge, customLabel, rank, art override key, etc. */
+  metadata     Json?
+  createdAt    DateTime   @default(now())
+
+  @@unique([collectionId, contentId])
+  @@index([collectionId])
+}
+
+/** Live channel entries on a merchandising rail (e.g. 10–20 channels with ordering + metadata). */
+model CollectionLiveChannelItem {
+  id            String      @id @default(cuid())
+  collectionId  String
+  collection    Collection  @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+  liveChannelId String
+  liveChannel   LiveChannel @relation(fields: [liveChannelId], references: [id], onDelete: Cascade)
+  position      Int         @default(0)
+  /** Per-channel overrides: badge, subtitle, highlight, etc. */
+  metadata      Json?
+  createdAt     DateTime    @default(now())
+
+  @@unique([collectionId, liveChannelId])
+  @@index([collectionId])
+}
+
+model RightsWindow {
+  id        String   @id @default(cuid())
+  tenantId  String
+  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  contentId String?
+  content   Content? @relation(fields: [contentId], references: [id], onDelete: Cascade)
+  region    String
+  startDate DateTime
+  endDate   DateTime?
+  tier      String   @default("svod") // svod|avod|tvod|free
+  status    String   @default("active")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId, contentId])
+  @@index([tenantId, region, startDate])
+}
+
+model LocaleVariant {
+  id        String   @id @default(cuid())
+  tenantId  String
+  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  contentId String
+  content   Content  @relation(fields: [contentId], references: [id], onDelete: Cascade)
+  locale    String
+  title     String?
+  description String?
+  subtitleStatus String @default("missing") // missing|pending|ready
+  audioStatus    String @default("missing")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([tenantId, contentId, locale])
+  @@index([tenantId, contentId])
+}
+
+// ---------------------------------------------------------------------------
+// MEDIA PIPELINE
+// ---------------------------------------------------------------------------
+
+model PipelineJob {
+  id        String            @id @default(cuid())
+  tenantId  String
+  tenant    Tenant            @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  contentId String
+  content   Content           @relation(fields: [contentId], references: [id], onDelete: Cascade)
+  /** Set when job packages a live recording into this VOD title. */
+  liveEventId String?
+  liveEvent   LiveEvent?      @relation(fields: [liveEventId], references: [id], onDelete: SetNull)
+  type      PipelineJobType
+  status    PipelineJobStatus @default(queued)
+  progress  Int               @default(0)
+  inputUri  String?
+  outputUri String?
+  logs      String[]
+  error     String?
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
+
+  @@index([tenantId, status, type])
+  @@index([contentId])
+  @@index([liveEventId])
+}
+
+model TranscodeProfile {
+  id          String   @id @default(cuid())
+  tenantId    String
+  tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  name        String
+  resolution  String
+  bitrate     String
+  codec       String
+  format      String   @default("HLS")
+  status      String   @default("active")
+  isDefault   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([tenantId, name])
+  @@index([tenantId])
+}
+
+model QcPolicy {
+  id          String   @id @default(cuid())
+  tenantId    String
+  tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  name        String
+  checks      String[] // black_frames|freeze|loudness|caption_sync|resolution
+  blockPublish Boolean  @default(true)
+  status      String   @default("active")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([tenantId, name])
+  @@index([tenantId])
+}
+
+model StoragePolicy {
+  id          String   @id @default(cuid())
+  tenantId    String
+  tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  name        String
+  tier        String   // hot|warm|cold|archive
+  triggerDays Int      // move to this tier after N days
+  contentType String   @default("all")
+  status      String   @default("active")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([tenantId, name])
+  @@index([tenantId])
+}
+
+// ---------------------------------------------------------------------------
+// DISTRIBUTION
+// ---------------------------------------------------------------------------
+
+model DrmPolicy {
+  id        String   @id @default(cuid())
+  tenantId  String
+  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  label     String
+  devices   String
+  policy    String
+  status    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model GeoPolicyRule {
+  id        String   @id @default(cuid())
+  tenantId  String
+  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  rule      String
+  match     String
+  action    String
+  vpn       String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model LiveChannel {
+  id        String   @id @default(cuid())
+  tenantId  String
+  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  name      String
+  type      String
+  epgId     String
+  adBreak   String
+  status    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  programs               EpgProgram[]
+  collectionLiveChannelItems CollectionLiveChannelItem[]
+
+  @@unique([tenantId, epgId])
+  @@index([tenantId])
+}
+
+model EpgProgram {
+  id        String      @id @default(cuid())
+  tenantId  String
+  tenant    Tenant      @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  channelId String
+  channel   LiveChannel @relation(fields: [channelId], references: [id], onDelete: Cascade)
+  startTime DateTime
+  endTime   DateTime
+  title     String
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  @@index([tenantId, channelId, startTime])
+}
+
+model CatchupPolicy {
+  id        String   @id @default(cuid())
+  tenantId  String
+  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  region    String
+  window    String
+  dvrHours  String
+  policy    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([tenantId, region])
+  @@index([tenantId])
+}
+
+model CDNProvider {
+  id        String   @id @default(cuid())
+  tenantId  String
+  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  name      String
+  regions   String[]
+  protocols String[] // HLS|DASH|CMAF|LL-HLS
+  costPerGB Float    @default(0)
+  status    String   @default("active") // active|standby|inactive
+  credentials Json?
+  /** Last computed health row from `/api/distribution/cdn/health` (demo / cache until telemetry wired). */
+  healthMetricsCache Json?
+  healthMetricsCachedAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  routingRules CDNRoutingRule[]
+  contentOverrides Content[]
+
+  @@unique([tenantId, name])
+  @@index([tenantId])
+}
+
+model CDNFailoverEvent {
+  id             String   @id @default(cuid())
+  tenantId       String
+  tenant         Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  fromProviderId String?
+  toProviderId   String?
+  reason         String
+  metadata       Json?
+  createdAt      DateTime @default(now())
+
+  @@index([tenantId, createdAt])
+}
+
+model CDNRoutingRule {
+  id          String      @id @default(cuid())
+  tenantId    String
+  tenant      Tenant      @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  providerId  String
+  provider    CDNProvider @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  conditions  Json        // { geo, deviceType, contentType, userTier, timeOfDay }
+  priority    Int         @default(0)
+  enabled     Boolean     @default(true)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  @@index([tenantId, priority])
+}
+
+model LiveEvent {
+  id             String          @id @default(cuid())
+  tenantId       String
+  tenant         Tenant          @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  title          String
+  scheduledStart DateTime
+  status         LiveEventStatus @default(planned)
+  outputs        Json?           // array of {type, url, status}
+  cdnOverride    String?
+  metadata       Json?
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+
+  checklist        LiveEventChecklistItem[]
+  incidents        LiveEventIncident[]
+  metricsSamples   LiveEventMetricsSample[]
+  vodPipelineJobs  PipelineJob[]
+
+  @@index([tenantId, status])
+}
+
+model LiveEventMetricsSample {
+  id                String    @id @default(cuid())
+  liveEventId       String
+  liveEvent         LiveEvent @relation(fields: [liveEventId], references: [id], onDelete: Cascade)
+  concurrentViewers Int
+  peakConcurrency   Int
+  cdnEgressMbps     Float
+  errorRate         Float
+  sampledAt         DateTime  @default(now())
+
+  @@index([liveEventId, sampledAt])
+}
+
+model LiveEventChecklistItem {
+  id          String    @id @default(cuid())
+  liveEventId String
+  liveEvent   LiveEvent @relation(fields: [liveEventId], references: [id], onDelete: Cascade)
+  label       String
+  required    Boolean   @default(true)
+  completed   Boolean   @default(false)
+  completedBy String?
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+
+  @@index([liveEventId])
+}
+
+model LiveEventIncident {
+  id          String    @id @default(cuid())
+  liveEventId String
+  liveEvent   LiveEvent @relation(fields: [liveEventId], references: [id], onDelete: Cascade)
+  description String
+  loggedBy    String
+  resolution  String?
+  createdAt   DateTime  @default(now())
+
+  @@index([liveEventId])
+}
+
+// ---------------------------------------------------------------------------
+// MONETIZATION & ADS
+// ---------------------------------------------------------------------------
+
+model SubscriptionPlan {
+  id        String   @id @default(cuid())
+  tenantId  String
+  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  name      String
+  price     String
+  quality   String
+  devices   String
+  access    String
+  status    String
+  featured  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([tenantId, name])
+  @@index([tenantId])
+}
+
+/** Operator-facing product / subscription pack (product catalogue). Syncs to SubscriptionPlan for playback. */
+model ProductPack {
+  id              String    @id @default(cuid())
+  tenantId        String
+  tenant          Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  packType        String    @default("companion_pack")
+  name            String
+  details         String?
+  /** active | inactive — row status in catalogue */
+  status          String    @default("inactive")
+  published       Boolean   @default(false)
+  concurrency     Int       @default(1)
+  /** { atv, mobile, tablet, web }: { enabled, limit } */
+  platforms       Json      @default("{}")
+  commissionStart DateTime?
+  commissionEnd   DateTime?
+  price           String?
+  quality         String?
+  devices         String?
+  access          String?
+  createdByLabel  String?
+  modifiedByLabel String?
+  adScenarioId    String?
+  adScenario      AdScenario? @relation(fields: [adScenarioId], references: [id], onDelete: SetNull)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  entitlement     PackContentEntitlement?
+
+  @@unique([tenantId, name])
+  @@index([tenantId])
+  @@index([tenantId, status])
+}
+
+model PackContentEntitlement {
+  id             String      @id @default(cuid())
+  packId         String      @unique
+  pack           ProductPack @relation(fields: [packId], references: [id], onDelete: Cascade)
+  allInclusive   Boolean     @default(false)
+  partnerNames   String[]
+  vodContentIds  String[]
+  liveChannelIds String[]
+  updatedAt      DateTime    @updatedAt
+}
+
+model EntitlementRule {
+  id        String   @id @default(cuid())
+  tenantId  String
+  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  plan      String
+  regions   String
+  devices   String
+  access    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model PaymentRail {
+  id          String   @id @default(cuid())
+  tenantId    String
+  tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  title       String
+  description String
+  status      String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model Coupon {
+  id        String   @id @default(cuid())
+  tenantId  String
+  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  code      String
+  type      String
+  value     String
+  cap       String
+  redeemed  String
+  expires   String
+  status    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([tenantId, code])
+  @@index([tenantId])
+}
+
+model TaxRail {
+  id        String   @id @default(cuid())
+  tenantId  String
+  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  region    String
+  provider  String
+  rate      String
+  invoice   String
+  status    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([tenantId, region])
+  @@index([tenantId])
+}
+
+model FastChannel {
+  id        String   @id @default(cuid())
+  tenantId  String
+  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  name      String
+  epgSlots  String
+  fillRate  String
+  ssp       String
+  status    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([tenantId, name])
+  @@index([tenantId])
+}
+
+model SsaiConfig {
+  id         String   @id @default(cuid())
+  tenantId   String
+  tenant     Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  property   String
+  adServer   String
+  breakStyle String
+  beacon     String
+  status     String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([tenantId, property])
+  @@index([tenantId])
+}
+
+model AdScenario {
+  id        String   @id @default(cuid())
+  tenantId  String
+  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  title     String
+  coverage  String
+  behavior  String
+  status    String
+  /** VAST 3 URL template — use {{contentId}}, {{offsetSec}}, {{breakType}} placeholders. */
+  vastEndpointTemplate String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  contents     Content[]
+  productPacks ProductPack[]
+
+  @@unique([tenantId, title])
+  @@index([tenantId])
+}
+
+/** Tenant-owned short-form ad creative (promo / house ad MP4) in object storage — bound per title via Content.adCustomBindings. */
+model AdCreative {
+  id          String   @id @default(cuid())
+  tenantId    String
+  tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  name        String
+  objectKey   String
+  mimeType    String?
+  durationSec Float?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model TargetingKey {
+  id        String   @id @default(cuid())
+  tenantId  String
+  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  key       String
+  value     String
+  scope     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([tenantId, key])
+  @@index([tenantId])
+}
+
+model GenreBlacklistItem {
+  id        String   @id @default(cuid())
+  tenantId  String
+  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  genre     String
+  createdAt DateTime @default(now())
+
+  @@unique([tenantId, genre])
+  @@index([tenantId])
+}
+
+/** Tenant-wide ad defaults and kill switches (Ad configuration page). */
+model TenantAdPolicy {
+  id                       String   @id @default(cuid())
+  tenantId                 String   @unique
+  tenant                   Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  adsEnabled               Boolean  @default(true)
+  defaultPreRoll           Boolean  @default(true)
+  defaultMidRoll           Boolean  @default(true)
+  defaultPostRoll          Boolean  @default(true)
+  defaultMidRollTimestamps String   @default("120, 300, 540")
+  defaultScenarioId        String?
+  genreBlacklistEnforced   Boolean  @default(true)
+  vastVersion              String   @default("VAST 4.x")
+  createdAt                DateTime @default(now())
+  updatedAt                DateTime @updatedAt
+}
+
+// ---------------------------------------------------------------------------
+// PERSONALIZATION
+// ---------------------------------------------------------------------------
+
+model RecommendationStrategy {
+  id          String   @id @default(cuid())
+  tenantId    String
+  tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  name        String
+  strategy    String   // behavioral|editorial|cold_start
+  cohort      String?
+  surfaces    String[] // home|search|detail
+  status      String   @default("draft") // draft|live|paused
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  experiments Experiment[]
+
+  @@unique([tenantId, name])
+  @@index([tenantId])
+}
+
+model Experiment {
+  id          String                 @id @default(cuid())
+  tenantId    String
+  tenant      Tenant                 @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  strategyId  String
+  strategy    RecommendationStrategy @relation(fields: [strategyId], references: [id], onDelete: Cascade)
+  name        String
+  splitPct    Int                    @default(50) // control split %
+  status      String                 @default("draft") // draft|running|stopped
+  startedAt   DateTime?
+  stoppedAt   DateTime?
+  results     Json?
+  createdAt   DateTime               @default(now())
+  updatedAt   DateTime               @updatedAt
+
+  @@unique([tenantId, name])
+  @@index([tenantId, status])
+}
+
+model ViewerProfileTemplate {
+  id          String   @id @default(cuid())
+  tenantId    String
+  tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  name        String
+  ratingsLock String   @default("none") // none|U|UA13|UA16|A
+  downloads   Boolean  @default(false)
+  concurrency Int      @default(1)
+  planId      String?
+  status      String   @default("active")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([tenantId, name])
+  @@index([tenantId])
+}
+
+// ---------------------------------------------------------------------------
+// ENGAGEMENT & GAMIFICATION
+// ---------------------------------------------------------------------------
+
+model PointsRule {
+  id           String   @id @default(cuid())
+  tenantId     String
+  tenant       Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  event        String   // watch_minute|episode_complete|series_complete
+  points       Int
+  multiplier   Float    @default(1.0)
+  status       String   @default("active")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@unique([tenantId, event])
+  @@index([tenantId])
+}
+
+model Badge {
+  id          String   @id @default(cuid())
+  tenantId    String
+  tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  name        String
+  triggerRule String
+  reward      Int      @default(0) // bonus points
+  status      String   @default("active")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([tenantId, name])
+  @@index([tenantId])
+}
+
+model Challenge {
+  id         String   @id @default(cuid())
+  tenantId   String
+  tenant     Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  name       String
+  rule       String
+  reward     String
+  cohort     String?
+  startDate  DateTime
+  endDate    DateTime
+  status     String   @default("draft") // draft|active|ended
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([tenantId, name])
+  @@index([tenantId, status])
+}
+
+model Reward {
+  id          String   @id @default(cuid())
+  tenantId    String
+  tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  title       String
+  cost        Int
+  rewardType  String   // tvod_credit|subscription_perk|cosmetic
+  status      String   @default("active")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([tenantId, title])
+  @@index([tenantId])
+}
+
+// ---------------------------------------------------------------------------
+// ANALYTICS & REPORTING
+// ---------------------------------------------------------------------------
+
+model ScheduledReport {
+  id          String   @id @default(cuid())
+  tenantId    String
+  tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  name        String
+  metrics     String[]
+  frequency   String   // daily|weekly|monthly
+  channel     String   // email|webhook
+  destination String
+  format      String   @default("csv") // csv|json
+  status      String   @default("active")
+  lastRunAt   DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([tenantId, name])
+  @@index([tenantId])
+}
+
+// ---------------------------------------------------------------------------
+// NOTIFICATIONS & CAMPAIGNS
+// ---------------------------------------------------------------------------
+
+model NotificationTemplate {
+  id        String   @id @default(cuid())
+  tenantId  String
+  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  name      String
+  channel   String   // push|email|sms
+  subject   String?
+  body      String
+  note      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  campaigns NotificationCampaign[]
+
+  @@unique([tenantId, name])
+  @@index([tenantId])
+}
+
+model NotificationCampaign {
+  id          String               @id @default(cuid())
+  tenantId    String
+  tenant      Tenant               @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  name        String
+  templateId  String?
+  template    NotificationTemplate? @relation(fields: [templateId], references: [id], onDelete: SetNull)
+  channel     String               // push|email|sms
+  audience    String               // drama_followers|expiring_plans|sports_cohort|all
+  schedule    String?
+  status      String               @default("draft") // draft|scheduled|active|ended
+  launchedAt  DateTime?
+  createdAt   DateTime             @default(now())
+  updatedAt   DateTime             @updatedAt
+
+  @@unique([tenantId, name])
+  @@index([tenantId, status])
+}
+
+// ---------------------------------------------------------------------------
+// PRIVACY & AI OPS (CMS)
+// ---------------------------------------------------------------------------
+
+model PrivacyProgram {
+  id         String    @id @default(cuid())
+  tenantId   String
+  tenant     Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  topic      String
+  regions    String
+  status     String    @default("active")
+  lastReview DateTime?
+  notes      String?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@unique([tenantId, topic])
+  @@index([tenantId])
+}
+
+model AiContentJob {
+  id        String   @id @default(cuid())
+  tenantId  String
+  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  name      String
+  model     String
+  coverage  String
+  qa        String   @default("pending")
+  status    String   @default("queued")
+  contentId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId, status])
+}
+
+// ---------------------------------------------------------------------------
+// INDIA COMPLIANCE (IT Rules 2021)
+// ---------------------------------------------------------------------------
+
+model ContentClassification {
+  id          String                    @id @default(cuid())
+  tenantId    String
+  tenant      Tenant                    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  contentId   String                    @unique
+  content     Content                   @relation(fields: [contentId], references: [id], onDelete: Cascade)
+  tier        ContentClassificationTier
+  rationale   String?
+  assignedBy  String
+  assignedAt  DateTime                  @default(now())
+  updatedAt   DateTime                  @updatedAt
+
+  @@index([tenantId])
+}
+
+model GROCase {
+  id              String        @id @default(cuid())
+  tenantId        String
+  tenant          Tenant        @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  complainant     String
+  email           String
+  contentId       String?
+  description     String
+  level           GROCaseLevel  @default(L1)
+  status          GROCaseStatus @default(submitted)
+  acknowledgedAt  DateTime?
+  resolvedAt      DateTime?
+  escalatedAt     DateTime?
+  escalationRef   String?       // external case ref for L2/L3
+  actionLog       Json[]
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([tenantId, status])
+  @@index([tenantId, level])
+}
+
+model ComplianceOfficer {
+  id          String   @id @default(cuid())
+  tenantId    String
+  tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  role        String   // chief_compliance|nodal_contact|gro
+  name        String
+  email       String
+  phone       String?
+  indiaResident Boolean @default(false)
+  designatedAt DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([tenantId, role])
+  @@index([tenantId])
+}
+
+// ---------------------------------------------------------------------------
+// ACCESSIBILITY (MIB 2026)
+// ---------------------------------------------------------------------------
+
+model CaptionTrack {
+  id          String   @id @default(cuid())
+  tenantId    String
+  tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  contentId   String
+  content     Content  @relation(fields: [contentId], references: [id], onDelete: Cascade)
+  locale      String
+  format      String   // srt|vtt|cea608|cea708
+  uri         String
+  syncScore   Float?   // 0-100
+  occlusionRisk String? // low|medium|high
+  qaStatus    String   @default("pending") // pending|passed|failed
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([tenantId, contentId, locale, format])
+  @@index([tenantId, contentId])
+}
+
+model AccessibilityPolicy {
+  id              String   @id @default(cuid())
+  tenantId        String
+  tenant          Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  name            String
+  requiredTier    String   // cc_only|cc_and_ad|cc_and_isl
+  contentScope    String   @default("all") // all|svod|avod|ugc
+  complianceDate  DateTime
+  blockPublish    Boolean  @default(false)
+  status          String   @default("active")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@unique([tenantId, name])
+  @@index([tenantId])
+}
+
+// ---------------------------------------------------------------------------
+// CONTENT LIFECYCLE & CALENDAR
+// ---------------------------------------------------------------------------
+
+model CalendarEvent {
+  id          String   @id @default(cuid())
+  tenantId    String
+  tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  contentId   String?
+  title       String
+  eventType   String   // publish|expire|window_open|window_close|epg|partner_push
+  region      String?
+  scheduledAt DateTime
+  status      String   @default("pending") // pending|fired|cancelled
+  metadata    Json?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([tenantId, scheduledAt])
+  @@index([tenantId, contentId])
+}
+
+model WindowingChain {
+  id          String   @id @default(cuid())
+  tenantId    String
+  tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  name        String
+  steps       Json     // [{tier, offsetDays, regions[]}]
+  contentType String   @default("all")
+  status      String   @default("active")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([tenantId, name])
+  @@index([tenantId])
+}
+
+// ---------------------------------------------------------------------------
+// PARTNER & SYNDICATION
+// ---------------------------------------------------------------------------
+
+model Partner {
+  id          String   @id @default(cuid())
+  tenantId    String
+  tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  name        String
+  region      String
+  accessScope String[] // content types this partner can access
+  status      String   @default("active") // active|inactive|pending
+  apiKey      String   @unique @default(cuid())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  feeds      PartnerFeed[]
+  agreements SyndicationAgreement[]
+
+  @@unique([tenantId, name])
+  @@index([tenantId])
+}
+
+model PartnerFeed {
+  id           String   @id @default(cuid())
+  partnerId    String
+  partner      Partner  @relation(fields: [partnerId], references: [id], onDelete: Cascade)
+  format       String   // rss|json|xml|mrss
+  fieldMappings Json?
+  endpointUrl  String?
+  lastPushedAt DateTime?
+  status       String   @default("active")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([partnerId])
+}
+
+model SyndicationAgreement {
+  id           String   @id @default(cuid())
+  partnerId    String
+  partner      Partner  @relation(fields: [partnerId], references: [id], onDelete: Cascade)
+  contentScope String[] // content types
+  regions      String[]
+  startDate    DateTime
+  endDate      DateTime?
+  revenueShare Float    @default(0) // percentage 0-100
+  status       String   @default("active") // active|expiring|expired|pending
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([partnerId, status])
+}
+
+// ---------------------------------------------------------------------------
+// PLATFORM
+// ---------------------------------------------------------------------------
+
+model WebhookEndpoint {
+  id        String   @id @default(cuid())
+  tenantId  String
+  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  url       String
+  events    String
+  secret    String
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  deliveries WebhookDelivery[]
+
+  @@index([tenantId])
+}
+
+model WebhookDelivery {
+  id            String          @id @default(cuid())
+  tenantId      String
+  tenant        Tenant          @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  endpointId    String
+  endpoint      WebhookEndpoint @relation(fields: [endpointId], references: [id], onDelete: Cascade)
+  event         String
+  payload       Json
+  status        String          @default("pending") // pending|succeeded|failed
+  attempts      Int             @default(0)
+  lastStatus    Int?
+  lastError     String?
+  nextAttemptAt DateTime        @default(now())
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  @@index([tenantId, status, nextAttemptAt])
+  @@index([endpointId])
+}
+
+model IntegrationConnection {
+  id        String   @id @default(cuid())
+  tenantId  String
+  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  name      String
+  type      String
+  sync      String
+  status    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([tenantId, name])
+  @@index([tenantId])
+}
+
+// ---------------------------------------------------------------------------
+// AUDIT
+// ---------------------------------------------------------------------------
+
+model AuditEvent {
+  id          String   @id @default(cuid())
+  tenantId    String
+  tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  actorUserId String?
+  actorUser   User?    @relation("AuditActor", fields: [actorUserId], references: [id], onDelete: SetNull)
+  time        DateTime @default(now())
+  actor       String
+  action      String
+  target      String?
+  ip          String?
+  metadata    Json?
+
+  @@index([tenantId, time])
+  @@index([action])
+}

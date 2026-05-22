@@ -1,0 +1,39 @@
+flowchart LR
+  subgraph Ingestion
+    CREATE[Create content]
+    UPLOAD[Source upload]
+    PIPE[Pipeline jobs]
+  end
+  subgraph Catalog
+    RIGHTS[Rights windows]
+    META[Title metadata]
+    PUB[Publish]
+  end
+  subgraph Distribution
+    GEO[Geo policy]
+    DRM[DRM]
+    CDN[CDN]
+  end
+  subgraph Merchandising
+    COLL[App rails]
+  end
+  subgraph Monetization
+    PACK[Product packs]
+    ENT[Pack entitlements]
+    ADS[Ad config]
+  end
+  subgraph Playback
+    PREVIEW[Playback preview]
+  end
+  CREATE --> UPLOAD --> PIPE --> META
+  META --> RIGHTS --> PUB
+  PUB --> GEO
+  PUB --> DRM
+  PUB --> CDN
+  PUB --> COLL
+  PACK --> ENT --> PREVIEW
+  ADS --> PREVIEW
+  GEO --> PREVIEW
+  DRM --> PREVIEW
+  RIGHTS --> PREVIEW
+  CDN --> PREVIEW

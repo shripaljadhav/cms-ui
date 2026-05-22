@@ -1,0 +1,25 @@
+flowchart LR
+  subgraph Local["Local development"]
+    L_UI[React UI<br/>127.0.0.1:5173]
+    L_API[Nest API<br/>127.0.0.1:4000]
+    L_PG[(Postgres Docker<br/>:5433)]
+    L_S3[(MinIO Docker<br/>:9000)]
+    L_RD[(Redis Docker)]
+    L_UI --> L_API --> L_PG
+    L_API --> L_S3
+    L_API --> L_RD
+  end
+
+  subgraph Prod["Production target"]
+    P_CDN[CDN + static UI]
+    P_ALB[Load balancer]
+    P_API[Nest on ECS/EKS]
+    P_RDS[(RDS / Aurora)]
+    P_S3[(Amazon S3)]
+    P_CACHE[(ElastiCache)]
+    P_CDN --> P_ALB --> P_API --> P_RDS
+    P_API --> P_S3
+    P_API --> P_CACHE
+  end
+
+  Local -.->|same app roles| Prod
